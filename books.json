@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Thinking, Fast and Slow",
+    "author": "Daniel Kahneman",
+    "summary": "Explores two modes of thought—fast, intuitive reactions and slower, deliberate reasoning—and how they shape our judgments and decisions.",
+    "cover": "https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg?default=false"
+  },
+  {
+    "title": "Poor Economics",
+    "author": "Abhijit V. Banerjee and Esther Duflo",
+    "summary": "Uses evidence from field research to examine the everyday choices people make in poverty and which policies can improve their lives.",
+    "cover": "https://covers.openlibrary.org/b/isbn/9781586487980-L.jpg?default=false"
+  },
+  {
+    "title": "Why Nations Fail",
+    "author": "Daron Acemoglu and James A. Robinson",
+    "summary": "Argues that political and economic institutions help explain why some societies build broad prosperity while others leave power and wealth concentrated.",
+    "cover": "https://covers.openlibrary.org/b/isbn/9780307719218-L.jpg?default=false"
+  },
+  {
+    "title": "The Personal MBA",
+    "author": "Josh Kaufman",
+    "summary": "A practical overview of core business ideas, from creating value and marketing to finance, operations, negotiation, and decision-making.",
+    "cover": "https://covers.openlibrary.org/b/isbn/9780525543022-L.jpg?default=false"
+  },
+  {
+    "title": "Influence: The Psychology of Persuasion",
+    "author": "Robert B. Cialdini",
+    "summary": "Examines the psychological principles behind persuasion and compliance, and how to recognize the ways they shape everyday choices.",
+    "cover": "https://covers.openlibrary.org/b/isbn/9780062937650-L.jpg?default=false"
+  },
+  {
+    "title": "The Prosperity Paradox",
+    "author": "Clayton M. Christensen, Efosa Ojomo, and Karen Dillon",
+    "summary": "Makes the case that market-creating innovations can open new markets, create jobs, and support lasting prosperity in underserved communities.",
+    "cover": "https://covers.openlibrary.org/b/isbn/9780062851826-L.jpg?default=false"
+  },
+  {
+    "title": "The Righteous Mind",
+    "author": "Jonathan Haidt",
+    "summary": "Explores the intuitive roots of moral judgment and why people with different values often see politics, religion, and right and wrong so differently.",
+    "cover": "https://covers.openlibrary.org/b/isbn/9780307455772-L.jpg?default=false"
+  },
+  {
+    "title": "The Anatomy of Peace",
+    "author": "The Arbinger Institute",
+    "summary": "Uses a story about families in conflict to explore how self-deception can keep disputes going and how a change in perspective can help resolve them.",
+    "cover": "https://covers.openlibrary.org/b/isbn/9798890571571-L.jpg?default=false"
+  }
+]

@@ -89,6 +89,71 @@ function renderProjects(projects) {
   }
 }
 
+function renderBooks(books) {
+  const container = document.getElementById('book-list');
+  if (!Array.isArray(books) || books.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-state';
+    empty.textContent = 'Books I’m reading will appear here.';
+    container.append(empty);
+    return;
+  }
+
+  for (const book of books) {
+    if (!book || typeof book.title !== 'string' || typeof book.summary !== 'string') continue;
+
+    const card = document.createElement('article');
+    card.className = 'book-card';
+    const cover = document.createElement('div');
+    cover.className = 'book-cover';
+    if (typeof book.cover === 'string' && book.cover.trim()) {
+      const image = document.createElement('img');
+      image.src = book.cover;
+      image.alt = `${book.title} cover`;
+      image.loading = 'lazy';
+      image.addEventListener('error', () => {
+        image.remove();
+        const placeholder = document.createElement('span');
+        placeholder.className = 'book-cover-placeholder';
+        placeholder.textContent = 'COVER PHOTO';
+        cover.append(placeholder);
+      }, { once: true });
+      cover.append(image);
+    } else {
+      const placeholder = document.createElement('span');
+      placeholder.className = 'book-cover-placeholder';
+      placeholder.textContent = 'COVER PHOTO';
+      cover.append(placeholder);
+    }
+
+    const details = document.createElement('div');
+    details.className = 'book-details';
+    const title = document.createElement('h3');
+    title.className = 'book-title';
+    title.textContent = book.title;
+    details.append(title);
+    if (typeof book.author === 'string' && book.author.trim()) {
+      const author = document.createElement('p');
+      author.className = 'book-author';
+      author.textContent = book.author;
+      details.append(author);
+    }
+    const summary = document.createElement('p');
+    summary.className = 'book-summary';
+    summary.textContent = book.summary;
+    details.append(summary);
+    card.append(cover, details);
+    container.append(card);
+  }
+
+  if (!container.childElementCount) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-state';
+    empty.textContent = 'Books I’m reading will appear here.';
+    container.append(empty);
+  }
+}
+
 document.getElementById('year').textContent = new Date().getFullYear();
 dateInput.min = mountainDate();
 fillTimeSlots();
@@ -96,6 +161,10 @@ fetch('/projects.json')
   .then(response => response.ok ? response.json() : [])
   .then(renderProjects)
   .catch(() => renderProjects([]));
+fetch('books.json')
+  .then(response => response.ok ? response.json() : [])
+  .then(renderBooks)
+  .catch(() => renderBooks([]));
 
 requestForm.addEventListener('submit', async event => {
   event.preventDefault();

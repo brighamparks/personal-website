@@ -82,6 +82,17 @@ h2 { margin-bottom: 0; font-size: clamp(3rem, 6vw, 4.6rem); letter-spacing: -.06
 .project-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 13px; font-family: var(--serif); font-size: 1.45rem; }
 .project-arrow { color: var(--accent); font-family: var(--sans); font-size: .9rem; }
 
+.bookshelf { background: var(--paper); }
+.book-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 22px; }
+.book-card { min-width: 0; display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.book-cover { aspect-ratio: .68; display: grid; place-items: center; overflow: hidden; background: #e9e8e1; }
+.book-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.book-cover-placeholder { color: #8c8a82; font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; text-align: center; }
+.book-details { padding-top: 6px; }
+.book-title { margin: 0; font-family: var(--serif); font-size: 1.55rem; font-weight: 400; letter-spacing: -.025em; line-height: 1.15; }
+.book-author { margin: 7px 0 17px; color: var(--muted); font-size: .75rem; }
+.book-summary { margin: 0; color: var(--soft-ink); font-size: .83rem; line-height: 1.65; }
+
 .appointment-grid { display: grid; grid-template-columns: minmax(210px, .78fr) minmax(340px, 1fr); gap: clamp(45px, 10vw, 140px); align-items: start; }
 .appointment-intro { max-width: 320px; }
 .appointment-intro .lead { margin-bottom: 15px; font-family: var(--serif); font-size: 1.75rem; line-height: 1.3; }
@@ -145,6 +156,8 @@ h2 { margin-bottom: 0; font-size: clamp(3rem, 6vw, 4.6rem); letter-spacing: -.06
   .projects-heading { display: block; }
   .section-note { margin-top: 19px; }
   .project-grid { grid-template-columns: 1fr; }
+  .book-grid { grid-template-columns: 1fr; }
+  .book-card { grid-template-columns: minmax(110px, 150px) minmax(0, 1fr); gap: 18px; }
   .appointment-intro { max-width: none; }
   .form-pair { gap: 10px; }
   .form-row input, .form-row select { padding-inline: 9px; font-size: .75rem; }

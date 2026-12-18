@@ -33,6 +33,23 @@ Edit `projects.json` and add one object per project:
 
 Place preview images in `assets/`. Projects render as linked visual cards; an empty list shows a neutral message.
 
+## Update your bookshelf
+
+Add books to `books.json`. Each entry can include a title, author, short summary, and cover image path:
+
+```json
+[
+  {
+    "title": "Book title",
+    "author": "Author name",
+    "summary": "A short description of the book.",
+    "cover": "assets/book-cover.jpg"
+  }
+]
+```
+
+Place cover images in `assets/`. The Bookshelf section renders a cover placeholder when a cover image is not provided.
+
 ## Configure appointment email
 
 The form sends a request email to `brighamparks@gmail.com` through the [Resend email API](https://resend.com/). It does not access Google Calendar. Visitors are told that a request awaits your approval, and the email states that availability was not checked.
