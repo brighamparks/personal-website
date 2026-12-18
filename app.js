@@ -2,7 +2,25 @@ const timeSelect = document.getElementById('appointment-time');
 const dateInput = document.getElementById('appointment-date');
 const requestForm = document.getElementById('appointment-form');
 const formMessage = document.getElementById('form-message');
+const availabilityMessage = document.getElementById('availability-message');
 const submitButton = requestForm.querySelector('button[type="submit"]');
+let availabilityRequest = 0;
+let availabilityCheckedDate = '';
+const revealObserver = 'IntersectionObserver' in window
+  ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' })
+  : null;
+
+function observeReveal(element) {
+  if (!revealObserver) return;
+  element.classList.add('reveal-item');
+  revealObserver.observe(element);
+}
 
 function mountainDate() {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -12,16 +30,48 @@ function mountainDate() {
   return `${part('year')}-${part('month')}-${part('day')}`;
 }
 
-function fillTimeSlots() {
-  for (let minutes = 7 * 60; minutes <= 20 * 60 + 30; minutes += 30) {
-    const hour = Math.floor(minutes / 60);
-    const minute = minutes % 60;
-    const value = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+function resetTimeOptions(label = 'Choose a date first') {
+  timeSelect.replaceChildren(new Option(label, ''));
+  timeSelect.disabled = true;
+}
+
+function renderAvailableTimes(times) {
+  timeSelect.replaceChildren(new Option(times.length ? 'Choose an open time' : 'No open times', ''));
+  for (const value of times) {
+    if (typeof value !== 'string' || !/^\d{2}:\d{2}$/.test(value)) continue;
+    const [hour, minute] = value.split(':').map(Number);
     const label = `${hour % 12 || 12}:${String(minute).padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`;
-    const option = document.createElement('option');
-    option.value = value;
-    option.textContent = label;
-    timeSelect.append(option);
+    timeSelect.append(new Option(label, value));
+  }
+  timeSelect.disabled = times.length === 0;
+}
+
+async function loadAvailability() {
+  const date = dateInput.value;
+  const requestId = ++availabilityRequest;
+  availabilityCheckedDate = '';
+  resetTimeOptions(date ? 'Checking availability…' : 'Choose a date first');
+  availabilityMessage.textContent = '';
+  availabilityMessage.classList.remove('is-error');
+  if (!date) return;
+
+  availabilityMessage.textContent = 'Checking Google Calendar…';
+  try {
+    const response = await fetch(`/api/availability?date=${encodeURIComponent(date)}`, { cache: 'no-store' });
+    const result = await response.json().catch(() => ({}));
+    if (requestId !== availabilityRequest) return;
+    if (!response.ok) throw new Error(result.error || 'Calendar availability could not be checked.');
+    const times = Array.isArray(result.availableTimes) ? result.availableTimes : [];
+    renderAvailableTimes(times);
+    availabilityCheckedDate = date;
+    availabilityMessage.textContent = times.length
+      ? 'Availability checked. Choose an open 30-minute time.'
+      : 'There are no open 30-minute times on this date.';
+  } catch (error) {
+    if (requestId !== availabilityRequest) return;
+    resetTimeOptions('Availability unavailable');
+    availabilityMessage.textContent = error.message || 'Calendar availability could not be checked. Please try again.';
+    availabilityMessage.classList.add('is-error');
   }
 }
 
@@ -80,6 +130,7 @@ function renderProjects(projects) {
     title.append(label, arrow);
     card.append(preview, title);
     container.append(card);
+    observeReveal(card);
   }
   if (!container.childElementCount) {
     const empty = document.createElement('p');
@@ -144,6 +195,7 @@ function renderBooks(books) {
     details.append(summary);
     card.append(cover, details);
     container.append(card);
+    observeReveal(card);
   }
 
   if (!container.childElementCount) {
@@ -156,7 +208,9 @@ function renderBooks(books) {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 dateInput.min = mountainDate();
-fillTimeSlots();
+resetTimeOptions();
+dateInput.addEventListener('change', loadAvailability);
+document.querySelectorAll('.section-heading, .about-grid, .appointment-intro, .request-form').forEach(observeReveal);
 fetch('/projects.json')
   .then(response => response.ok ? response.json() : [])
   .then(renderProjects)
@@ -173,6 +227,11 @@ requestForm.addEventListener('submit', async event => {
   const name = requestForm.elements.name.value.trim();
   const email = requestForm.elements.email.value.trim();
   const note = requestForm.elements.note.value.trim();
+  if (dateInput.value && availabilityCheckedDate !== dateInput.value) {
+    showMessage('Check Google Calendar availability for this date before choosing a time.', true);
+    loadAvailability();
+    return;
+  }
   if (!name || !email || !dateInput.value || !timeSelect.value) {
     showMessage('Please complete your name, email, date, and start time.', true);
     requestForm.reportValidity();
@@ -197,13 +256,14 @@ requestForm.addEventListener('submit', async event => {
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok) {
-      if (response.status === 503) {
-        throw new Error('Appointment email is not configured yet. Please contact the site owner directly.');
-      }
       throw new Error(result.error || 'Your request could not be sent. Please try again.');
     }
     requestForm.reset();
     dateInput.min = mountainDate();
+    availabilityCheckedDate = '';
+    resetTimeOptions();
+    availabilityMessage.textContent = '';
+    availabilityMessage.classList.remove('is-error');
     showMessage('Your appointment request was sent and is awaiting approval. You’ll hear back by email.');
   } catch (error) {
     showMessage(error.message || 'Your request could not be sent. Please try again.', true);

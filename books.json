@@ -46,5 +46,17 @@
     "author": "The Arbinger Institute",
     "summary": "Uses a story about families in conflict to explore how self-deception can keep disputes going and how a change in perspective can help resolve them.",
     "cover": "https://covers.openlibrary.org/b/isbn/9798890571571-L.jpg?default=false"
+  },
+  {
+    "title": "Naked Economics",
+    "author": "Charles Wheelan",
+    "summary": "A lively introduction to economic ideas that explains how markets, incentives, public policy, and the broader economy shape everyday life.",
+    "cover": "https://covers.openlibrary.org/b/isbn/9780393337648-L.jpg?default=false"
+  },
+  {
+    "title": "Man’s Search for Meaning",
+    "author": "Viktor E. Frankl",
+    "summary": "Frankl recounts his experiences in Nazi concentration camps and introduces logotherapy, his approach centered on finding meaning even amid suffering.",
+    "cover": "https://covers.openlibrary.org/b/isbn/9780807014295-L.jpg?default=false"
   }
 ]

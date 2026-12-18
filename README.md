@@ -50,15 +50,28 @@ Add books to `books.json`. Each entry can include a title, author, short summary
 
 Place cover images in `assets/`. The Bookshelf section renders a cover placeholder when a cover image is not provided.
 
+## Connect Google Calendar availability
+
+The appointment form checks Google Calendar free/busy information for the selected date and displays only open 30-minute slots. It checks the selected slot again when the form is submitted, but it does not create a calendar event or confirm the appointment. Requests still await your approval.
+
+1. In Google Cloud Console, create a project, enable the Google Calendar API, and configure the OAuth consent screen for your account.
+2. Create a Web application OAuth client. Add `https://developers.google.com/oauthplayground` as an authorized redirect URI.
+3. In [Google OAuth Playground](https://developers.google.com/oauthplayground), open settings and enable **Use your own OAuth credentials**, then enter the client ID and secret.
+4. Request the scope `https://www.googleapis.com/auth/calendar.events.freebusy`, authorize your Google account, and exchange the code for tokens. Copy the refresh token.
+5. Put `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REFRESH_TOKEN` in the private `.env` file. Set `GOOGLE_CALENDAR_ID` to `primary` or the calendar ID you want checked, then restart the server.
+
+The refresh token and client secret must remain private. Do not add them to browser code, commit them, or send them in chat. If your OAuth consent screen is in Testing mode, Google may expire refresh tokens after seven days.
+
 ## Configure appointment email
 
-The form sends a request email to `brighamparks@gmail.com` through the [Resend email API](https://resend.com/). It does not access Google Calendar. Visitors are told that a request awaits your approval, and the email states that availability was not checked.
+The form sends a request email to `brighamparks@gmail.com` through the [Resend email API](https://resend.com/).
 
 1. Set up a Resend account and verify a sending domain/address there.
-2. Create a private `.env` file in this folder, using `.env.example` as a guide.
-3. Set `RESEND_API_KEY` to your Resend API key and `RESEND_FROM` to the sender address that Resend verified, for example `Website requests <appointments@yourdomain.com>`.
-4. Restart `npm start` after changing `.env`.
+2. Add `RESEND_API_KEY` and `RESEND_FROM` to the private `.env` file, using `.env.example` as a guide.
+3. Restart `npm start` after changing `.env`.
 
-Keep `.env` private; it is ignored by Git and the local server does not serve it. Never add the key to browser JavaScript or commit it. The form uses a hidden honeypot field, server-side validation, and a basic per-IP request limit. Configure HTTPS and suitable rate limiting if you deploy the server publicly. The local server binds to `127.0.0.1` only.
+Keep `.env` private; it is ignored by Git and the local server does not serve it. Never add secrets to browser JavaScript or commit them. The form uses a hidden honeypot field, server-side validation, and a basic per-IP request limit. Configure HTTPS and suitable rate limiting if you deploy the server publicly. The local server binds to `127.0.0.1` only.
+
+GitHub Pages can serve the static website files but cannot run `server.mjs`. To enable calendar checks on the public site, deploy this Node server to a Node-capable host, set its environment variables there, and route the website’s `/api/` requests to it.
 
 Appointment slots run every 30 minutes from 7:00 a.m. through 8:30 p.m. Mountain Time (`America/Denver`); each request is for 30 minutes. Email delivery is unavailable until the Resend variables are configured.
